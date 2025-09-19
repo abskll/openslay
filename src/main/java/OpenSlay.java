@@ -189,6 +189,14 @@ public class OpenSlay extends PApplet {
                 newGUI.put("rightArrow", new TextButton(">", width/2 + 350, height/2, 50, 50, new Event(Events.PAGE, 1)));
                 newGUI.put("backButton", new TextButton("Back", width/2, height/2 + 200, 200, 50, new Event(Events.CHANGE_STATE, GameState.MENU)));
                 break;
+            case SKIRMISH:
+                title = new TextElement("Skirmish", width/2, height/2 - 200);
+                TextButton quickGameButton = new TextButton("Quick Game", width/2, height/2 - 100, 200, 50, new Event(Events.CHANGE_STATE, GameState.PLAYER_COUNT));
+                TextButton backToMenuButton = new TextButton("Back", width/2, height/2 + 100, 200, 50, new Event(Events.CHANGE_STATE, GameState.MENU));
+                newGUI.put("title", title);
+                newGUI.put("quickGameButton", quickGameButton);
+                newGUI.put("backButton", backToMenuButton);
+                break;
             case SETTINGS_MENU:
                 TextElement settingsTitle = new TextElement("Settings", width/2, height/2 - 200);
                 TextElement fullScreenLabel = new TextElement("Full Screen (Requires Restart)", width/2, height/2 - 100);
@@ -903,6 +911,7 @@ public class OpenSlay extends PApplet {
         importTexture("grave", "textures/grave.png", 128);
         importTexture("peasant", "textures/peasant.png", (width/40));
         importTexture("castle", "textures/fort.png", (width/40));
+        importTexture("castle_button", "textures/fort.png", (width/40));
 
         importTexture("spearman", "textures/spearman.png", 0);
         importTexture("knight", "textures/knight.png", 0);
